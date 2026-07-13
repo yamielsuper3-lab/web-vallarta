@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airbnb y Rentas Vacacionales en Puerto Vallarta - Vacaciones Puerto Vallarta</title>
+    <meta name="description" content="Descubre los mejores Alojamientos Vacacionales, Airbnb en Puerto Vallarta, Hoteles, Alquiler de Yates, Tours y Traslados de Aeropuerto. ¡Bienvenido al Paraíso!">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Integrado -->
+    <style>
+        :root {
+            --color-primary: #0e7490;
+            --color-primary-hover: #155e75;
+            --color-accent: #22d3ee;
+            --color-dark: #0f172a;
+            --color-light: #f8fafc;
+            --color-white: #ffffff;
+            --color-bg-light: #f0fdfa;
+            --color-border: #e2e8f0;
+            --font-family: 'Outfit', sans-serif;
+            --header-height: 80px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow: 0 10px 15px -3px rgba(14, 116, 144, 0.1), 0 4px 6px -2px rgba(14, 116, 144, 0.05);
+            --shadow-hover: 0 20px 25px -5px rgba(14, 116, 144, 0.2), 0 10px 10px -5px rgba(14, 116, 144, 0.1);
+            --border-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-white);
+            color: var(--color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Utilidades */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background-color: var(--color-bg-light);
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 0.875rem;
+            border-radius: 100px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo span {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 24px;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 100px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-cta:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-dark);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        /* Scroll Video Hero */
+        .scroll-video-hero {
+            height: 500vh; /* Controla la velocidad: más altura = scroll más lento */
+            position: relative;
+        }
+
+        .scroll-video-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .scroll-video-sticky video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.7) 0%, rgba(15, 23, 42, 0.5) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            color: var(--color-white);
+            text-align: center;
+            padding: 0 24px;
+            will-change: transform, opacity;
+            transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+            line-height: 1.15;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            max-width: 850px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            max-width: 850px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Barra de progreso */
+        .scroll-progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 4;
+        }
+
+        .scroll-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--color-primary);
+            transition: width 0.05s linear;
+        }
+
+        /* Móvil — autoplay en lugar de scroll-driven */
+        @media (max-width: 768px) {
+            .scroll-video-hero {
+                height: 100vh;
+            }
+            .scroll-video-sticky {
+                position: relative;
+            }
+        }
+
+        /* Respeta preferencia de movimiento reducido */
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-video-hero {
+                height: 100vh;
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 100px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            box-shadow: 0 4px 20px rgba(14, 116, 144, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(14, 116, 144, 0.5);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--color-white);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Características / Por qué elegirnos */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background-color: var(--color-white);
+            padding: 40px 32px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--color-border);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--color-accent);
+        }
+
+        .feature-icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background-color: var(--color-bg-light);
+            color: var(--color-primary);
+            margin-bottom: 24px;
+        }
+
+        .feature-icon-wrapper svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Servicios Principales */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            position: relative;
+            background-color: var(--color-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--color-border);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--color-accent);
+        }
+
+        .service-image-wrapper {
+            position: relative;
+            height: 240px;
+            width: 100%;
+            overflow: hidden;
+            background-color: #e2e8f0;
+        }
+
+        .service-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-image-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .service-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 100px;
+            letter-spacing: 0.5px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .service-info {
+            padding: 32px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-info-top h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--color-dark);
+        }
+
+        .service-info-top p {
+            color: #64748b;
+            font-size: 0.975rem;
+            margin-bottom: 24px;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--color-primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            gap: 8px;
+        }
+
+        .service-link:hover {
+            color: var(--color-primary-hover);
+        }
+
+        .service-link svg {
+            transition: var(--transition);
+        }
+
+        .service-link:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Estadísticas / Confianza */
+        .stats-section {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--color-accent);
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* CTA Final */
+        .cta-final {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+            color: var(--color-white);
+            text-align: center;
+            border-radius: 24px;
+            padding: 80px 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(14, 116, 144, 0.3);
+        }
+
+        .cta-final-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('assets/hero_bg.png') center/cover no-repeat;
+            opacity: 0.12;
+            z-index: 1;
+        }
+
+        .cta-final-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-final h2 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .cta-final p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--color-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 80px 0 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand p {
+            margin-top: 20px;
+            font-size: 0.95rem;
+            max-width: 320px;
+            line-height: 1.6;
+        }
+
+        .footer-title {
+            color: var(--color-white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent);
+            padding-left: 4px;
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .footer-contact svg {
+            width: 20px;
+            height: 20px;
+            color: var(--color-accent);
+            flex-shrink: 0;
+        }
+
+        .footer-contact a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-contact a:hover {
+            color: var(--color-white);
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.875rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--color-white);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none; /* Se podría implementar un menú móvil lateral en JS */
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.75rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.15rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Vacaciones Puerto Vallarta Logo">
+                <span>Vacaciones Puerto Vallarta</span>
+            </a>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-link active">Inicio</a>
+                <a href="servicios.html" class="nav-link">Servicios</a>
+                <a href="nosotros.html" class="nav-link">Nosotros</a>
+                <a href="contacto.html" class="nav-link">Contacto</a>
+                <a href="contacto.html" class="nav-cta">Reservar</a>
+            </nav>
+
+            <button class="menu-btn" aria-label="Abrir Menú" onclick="toggleMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Placeholder (Desplegable) -->
+    <div id="mobile-menu" style="display: none; position: fixed; top: var(--header-height); left: 0; width: 100%; background: white; border-bottom: 1.5px solid var(--color-border); z-index: 999; padding: 24px; box-shadow: var(--shadow);">
+        <nav style="display: flex; flex-direction: column; gap: 20px; text-align: center;">
+            <a href="index.html" style="text-decoration: none; color: var(--color-primary); font-weight: 600;" onclick="toggleMenu()">Inicio</a>
+            <a href="servicios.html" style="text-decoration: none; color: var(--color-dark); font-weight: 500;" onclick="toggleMenu()">Servicios</a>
+            <a href="nosotros.html" style="text-decoration: none; color: var(--color-dark); font-weight: 500;" onclick="toggleMenu()">Nosotros</a>
+            <a href="contacto.html" style="text-decoration: none; color: var(--color-dark); font-weight: 500;" onclick="toggleMenu()">Contacto</a>
+            <a href="contacto.html" class="nav-cta" style="width: fit-content; margin: 0 auto;" onclick="toggleMenu()">Reservar</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <!-- SCROLL-VIDEO-SECTION -->
+    <section class="scroll-video-hero" id="scroll-hero">
+        <div class="scroll-video-sticky">
+            <video id="heroVideo" src="assets/hero.mp4" poster="assets/Inicio.png" playsinline muted preload="auto"></video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">Bienvenido al Paraíso</h1>
+                <p class="hero-subtitle">Descubre los mejores Alojamientos Vacacionales, Airbnb en Puerto Vallarta, Hoteles, Yates y Tours exclusivos.</p>
+                <div class="hero-actions">
+                    <a href="contacto.html" class="btn btn-primary">Solicitar Presupuesto</a>
+                    <a href="tel:+523221481067" class="btn btn-secondary">
+                        <svg style="margin-right: 8px;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        Llamar al +52 322 148 1067
+                    </a>
+                </div>
+            </div>
+            <div class="scroll-progress-bar">
+                <div class="scroll-progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Por qué elegirnos -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Confianza & Calidad</span>
+                <h2 class="section-title">¿Por qué reservar con nosotros?</h2>
+                <p class="section-subtitle">Ofrecemos una gestión directa, transparente y el mejor servicio local para que disfrutes de tu estancia sin preocupaciones.</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Tarjeta 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="9" y1="3" x2="9" y2="21"></line>
+                        </svg>
+                    </div>
+                    <h3>Reserva Directa Sin Comisiones</h3>
+                    <p>Obtén tarifas exclusivas y ahorra hasta un 20% reservando directamente en nuestra plataforma, sin las comisiones adicionales de terceros.</p>
+                </div>
+                
+                <!-- Tarjeta 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Calidad Garantizada</h3>
+                    <p>Todas nuestras propiedades y servicios están rigurosamente verificados y gestionados por Monyxbnb para asegurar los más altos estándares.</p>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3>Experiencia Local Única</h3>
+                    <p>Te ayudamos a planificar todo tu viaje: desde hospedajes y yates privados hasta los mejores restaurantes y tours en la Bahía de Banderas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Destacados -->
+    <section class="section" style="background-color: var(--color-bg-light);">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Nuestros Servicios</span>
+                <h2 class="section-title">Todo para tus vacaciones en Vallarta</h2>
+                <p class="section-subtitle">Gestionamos todo lo necesario para que tu viaje al paraíso sea perfecto, con atención personalizada las 24 horas.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Servicio 1: Renta Vacacional -->
+                <div class="service-card">
+                    <div class="service-image-wrapper">
+                        <img src="assets/villa_pool.png" alt="Casas Vacacionales en Puerto Vallarta">
+                        <span class="service-badge">Hospedaje</span>
+                    </div>
+                    <div class="service-info">
+                        <div class="service-info-top">
+                            <h3>Casas y Airbnbs Vacacionales</h3>
+                            <p>Casas de lujo con alberca y departamentos modernos con las mejores ubicaciones en Puerto Vallarta (Zona Hotelera, Zoho Skies y más).</p>
+                        </div>
+                        <a href="https://www.monyxbnb.com/es/vacacionespuertovallarta" target="_blank" class="service-link">
+                            Explorar Alojamientos
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Servicio 2: Yates -->
+                <div class="service-card">
+                    <div class="service-image-wrapper">
+                        <img src="assets/hero_bg.png" style="filter: hue-rotate(40deg);" alt="Renta de Yates en Puerto Vallarta">
+                        <span class="service-badge">Exclusivo</span>
+                    </div>
+                    <div class="service-info">
+                        <div class="service-info-top">
+                            <h3>Renta de Yates Privados</h3>
+                            <p>Disfruta de un día de navegación de lujo en la Bahía de Banderas a bordo de yates privados completamente equipados.</p>
+                        </div>
+                        <a href="yates.html" class="service-link">
+                            Ver Yates Disponibles
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Servicio 3: Tours -->
+                <div class="service-card">
+                    <div class="service-image-wrapper">
+                        <img src="assets/explosion.jpg" alt="Tours y Actividades en Puerto Vallarta">
+                        <span class="service-badge">Experiencias</span>
+                    </div>
+                    <div class="service-info">
+                        <div class="service-info-top">
+                            <h3>Tours y Excursiones</h3>
+                            <p>Descubre las maravillas naturales de Vallarta: snorkel en Los Arcos, tirolesas, paseos por la selva y aventuras para toda la familia.</p>
+                        </div>
+                        <a href="tours.html" class="service-link">
+                            Ver Tours Locales
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>+1000</h3>
+                    <p>Huéspedes Felices</p>
+                </div>
+                <div class="stat-item">
+                    <h3>99%</h3>
+                    <p>Calificaciones de 5 Estrellas</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Gestión Profesional Local</p>
+                </div>
+                <div class="stat-item">
+                    <h3>-20%</h3>
+                    <p>Ahorro con Reserva Directa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="section container">
+        <div class="cta-final">
+            <div class="cta-final-bg"></div>
+            <div class="cta-final-content">
+                <h2>¿Listo para planificar tu viaje al paraíso?</h2>
+                <p>Ponte en contacto con nuestro equipo y te ayudaremos a armar el paquete de vacaciones ideal con hospedaje, traslados y actividades.</p>
+                <div class="cta-buttons">
+                    <a href="contacto.html" class="btn btn-secondary" style="background-color: var(--color-white); color: var(--color-primary); border: none;">Solicitar Presupuesto</a>
+                    <a href="https://wa.me/523221481067" target="_blank" class="btn btn-secondary" style="background-color: #25d366; border: none; color: white;">
+                        <svg style="margin-right: 8px; fill: white;" width="20" height="20" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.863-9.73.001-2.597-1.002-5.037-2.825-6.862-1.822-1.824-4.248-2.829-6.852-2.83-5.432 0-9.856 4.369-9.86 9.73-.001 1.772.483 3.502 1.399 5.027l-.995 3.638 3.738-.979zm11.287-6.953c-.3-.15-1.772-.875-2.047-.975-.276-.1-.476-.15-.676.15-.2.3-.775.975-.95 1.175-.175.2-.35.225-.65.075-.3-.15-1.265-.467-2.41-1.485-.89-.794-1.49-1.775-1.665-2.075-.175-.3-.019-.462.13-.611.135-.135.3-.35.45-.525.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.525-.075-.15-.676-1.625-.926-2.225-.244-.589-.493-.51-.676-.51-.175-.004-.375-.005-.575-.005-.2 0-.525.075-.8 0-.275-.3-1.05-2.55-1.425-3.475-.366-.897-.738-.775-.95-.775h-.675c-.2 0-.525.075-.8.375-.275.3-1.05 1.025-1.05 2.5s1.075 2.9 1.225 3.1c.15.2 2.11 3.22 5.11 4.52.714.31 1.272.495 1.706.633.718.23 1.372.197 1.89.12.577-.087 1.772-.725 2.022-1.425.25-.7.25-1.3.175-1.425-.075-.125-.275-.2-.575-.35z"/></svg>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Columna 1 -->
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="assets/logo.png" alt="Vacaciones Puerto Vallarta Logo">
+                        <span style="color: var(--color-white);">Vacaciones Puerto Vallarta</span>
+                    </a>
+                    <p>Gestión premium de rentas vacacionales, tours, alquiler de yates y experiencias únicas en Puerto Vallarta y la Bahía de Banderas.</p>
+                </div>
+
+                <!-- Columna 2 -->
+                <div>
+                    <h4 class="footer-title">Navegación</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3 -->
+                <div>
+                    <h4 class="footer-title">Servicios</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.monyxbnb.com/es/vacacionespuertovallarta" target="_blank">Alojamientos</a></li>
+                        <li><a href="yates.html">Alquiler de Yates</a></li>
+                        <li><a href="tours.html">Tours y Actividades</a></li>
+                        <li><a href="transporte.html">Traslados</a></li>
+                        <li><a href="hoteles.html">Hoteles</a></li>
+                        <li><a href="restaurantes.html">Restaurantes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4 -->
+                <div>
+                    <h4 class="footer-title">Contacto</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <a href="tel:+523221481067">+52 322 148 1067</a>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <a href="mailto:info@vacacionespuertovallarta.com">info@vacacionespuertovallarta.com</a>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Zona Hotelera Norte, Puerto Vallarta, Jalisco, México</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="footer-bottom">
+                <p>Copyright &copy; 2026 Vacaciones Puerto Vallarta. Todos los derechos reservados. Powered by Monyxbnb.</p>
+                <div class="footer-bottom-links">
+                    <a href="https://policies.google.com/privacy" target="_blank">Privacidad</a>
+                    <a href="https://policies.google.com/terms" target="_blank">Términos de Servicio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script del Menú Móvil -->
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById('mobile-menu');
+            if (menu.style.display === 'none') {
+                menu.style.display = 'block';
+            } else {
+                menu.style.display = 'none';
+            }
+        }
+    </script>
+
+    <!-- Scroll Video Effect Script -->
+    <script>
+        (function() {
+            const video = document.getElementById('heroVideo');
+            const hero = document.getElementById('scroll-hero');
+            const progressFill = document.getElementById('progressFill');
+            const heroContent = hero ? hero.querySelector('.hero-content') : null;
+
+            if (!video || !hero) return;
+
+            // Detectar móvil
+            const isMobile = window.matchMedia('(max-width: 768px)').matches;
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (isMobile || prefersReduced) {
+                // En móvil: autoplay normal
+                video.autoplay = true;
+                video.loop = true;
+                video.play().catch(() => {});
+                return;
+            }
+
+            // Desktop: scroll-driven
+            video.pause();
+            video.currentTime = 0;
+
+            let isVideoReady = false;
+
+            video.addEventListener('loadedmetadata', () => {
+                isVideoReady = true;
+            });
+
+            // Forzar carga
+            video.load();
+
+            function updateVideo() {
+                if (!isVideoReady || !video.duration) return;
+
+                const heroRect = hero.getBoundingClientRect();
+                const heroTop = heroRect.top;
+                const heroHeight = hero.offsetHeight;
+                const windowHeight = window.innerHeight;
+
+                // Progreso del scroll dentro de la sección
+                const scrolled = -heroTop;
+                const scrollable = heroHeight - windowHeight;
+
+                if (scrolled <= 0) {
+                    video.currentTime = 0;
+                    if (progressFill) progressFill.style.width = '0%';
+                    if (heroContent) {
+                        heroContent.style.opacity = 1;
+                        heroContent.style.transform = 'translateY(0px)';
+                    }
+                    return;
+                }
+
+                if (scrolled >= scrollable) {
+                    video.currentTime = video.duration;
+                    if (progressFill) progressFill.style.width = '100%';
+                    if (heroContent) {
+                        heroContent.style.opacity = 0;
+                        heroContent.style.transform = 'translateY(-100px)';
+                    }
+                    return;
+                }
+
+                const progress = scrolled / scrollable;
+                video.currentTime = progress * video.duration;
+                if (progressFill) progressFill.style.width = (progress * 100) + '%';
+
+                if (heroContent) {
+                    // El texto desaparece al llegar al 40% del scroll para dejar ver el texto en la arena
+                    let opacity = 1 - (progress * 2.5);
+                    if (opacity < 0) opacity = 0;
+                    if (opacity > 1) opacity = 1;
+
+                    let translateY = -(progress * 80); // Desplaza hacia arriba suavemente
+                    heroContent.style.opacity = opacity;
+                    heroContent.style.transform = `translateY(${translateY}px)`;
+                }
+            }
+
+            // Usar requestAnimationFrame para suavidad
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(() => {
+                        updateVideo();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            // Actualizar también al redimensionar
+            window.addEventListener('resize', () => {
+                if (!ticking) {
+                    requestAnimationFrame(() => {
+                        updateVideo();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

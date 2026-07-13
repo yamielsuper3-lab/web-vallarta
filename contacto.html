@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Vacaciones Puerto Vallarta</title>
+    <meta name="description" content="Ponte en contacto con Vacaciones Puerto Vallarta. Envíanos un mensaje, escríbenos por WhatsApp o correo para solicitar tu presupuesto a la medida.">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Integrado -->
+    <style>
+        :root {
+            --color-primary: #0e7490;
+            --color-primary-hover: #155e75;
+            --color-accent: #22d3ee;
+            --color-dark: #0f172a;
+            --color-light: #f8fafc;
+            --color-white: #ffffff;
+            --color-bg-light: #f0fdfa;
+            --color-border: #e2e8f0;
+            --font-family: 'Outfit', sans-serif;
+            --header-height: 80px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 10px 15px -3px rgba(14, 116, 144, 0.1), 0 4px 6px -2px rgba(14, 116, 144, 0.05);
+            --shadow-hover: 0 20px 25px -5px rgba(14, 116, 144, 0.2), 0 10px 10px -5px rgba(14, 116, 144, 0.1);
+            --border-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-white);
+            color: var(--color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: var(--header-height);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 48px;
+            width: auto;
+        }
+
+        .logo span {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--color-primary);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 24px;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 100px;
+            transition: var(--transition);
+        }
+
+        .nav-cta:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-dark);
+            cursor: pointer;
+        }
+
+        /* Banner Interno */
+        .page-banner {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+            color: var(--color-white);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-banner h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .page-banner p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contacto Form y Detalles */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1.8fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .contact-info h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--color-dark);
+        }
+
+        .contact-info-list {
+            list-style: none;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .contact-icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background-color: var(--color-bg-light);
+            color: var(--color-primary);
+            flex-shrink: 0;
+        }
+
+        .contact-icon-wrapper svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .contact-item-text h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .contact-item-text p, .contact-item-text a {
+            color: #64748b;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .contact-item-text a:hover {
+            color: var(--color-primary);
+        }
+
+        /* WhatsApp Especial */
+        .whatsapp-banner {
+            background-color: #25d366;
+            color: var(--color-white);
+            padding: 24px;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 10px 15px -3px rgba(37, 211, 102, 0.2);
+        }
+
+        .whatsapp-banner:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-banner svg {
+            width: 36px;
+            height: 36px;
+            fill: white;
+        }
+
+        .whatsapp-banner h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .whatsapp-banner p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Formulario */
+        .contact-form-container {
+            background-color: var(--color-white);
+            padding: 48px;
+            border-radius: 24px;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form-container h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .form-input, .form-textarea, .form-select {
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+            font-family: var(--font-family);
+            font-size: 1rem;
+            color: var(--color-dark);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.15);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(14, 116, 144, 0.3);
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Mapa */
+        .map-section {
+            width: 100%;
+            height: 450px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--color-border);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--color-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 80px 0 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 100px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand p {
+            margin-top: 20px;
+            font-size: 0.95rem;
+            max-width: 320px;
+        }
+
+        .footer-title {
+            color: var(--color-white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent);
+            padding-left: 4px;
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .footer-contact svg {
+            width: 20px;
+            height: 20px;
+            color: var(--color-accent);
+            flex-shrink: 0;
+        }
+
+        .footer-contact a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.875rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            .menu-btn {
+                display: block;
+            }
+            .page-banner h1 {
+                font-size: 2.25rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .contact-form-container {
+                padding: 32px 24px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Vacaciones Puerto Vallarta Logo">
+                <span>Vacaciones Puerto Vallarta</span>
+            </a>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="servicios.html" class="nav-link">Servicios</a>
+                <a href="nosotros.html" class="nav-link">Nosotros</a>
+                <a href="contacto.html" class="nav-link active">Contacto</a>
+                <a href="contacto.html" class="nav-cta">Reservar</a>
+            </nav>
+
+            <button class="menu-btn" aria-label="Abrir Menú" onclick="toggleMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Placeholder -->
+    <div id="mobile-menu" style="display: none; position: fixed; top: var(--header-height); left: 0; width: 100%; background: white; border-bottom: 1.5px solid var(--color-border); z-index: 999; padding: 24px; box-shadow: var(--shadow);">
+        <nav style="display: flex; flex-direction: column; gap: 20px; text-align: center;">
+            <a href="index.html" style="text-decoration: none; color: var(--color-dark); font-weight: 500;" onclick="toggleMenu()">Inicio</a>
+            <a href="servicios.html" style="text-decoration: none; color: var(--color-dark); font-weight: 500;" onclick="toggleMenu()">Servicios</a>
+            <a href="nosotros.html" style="text-decoration: none; color: var(--color-dark); font-weight: 500;" onclick="toggleMenu()">Nosotros</a>
+            <a href="contacto.html" style="text-decoration: none; color: var(--color-primary); font-weight: 600;" onclick="toggleMenu()">Contacto</a>
+            <a href="contacto.html" class="nav-cta" style="width: fit-content; margin: 0 auto;" onclick="toggleMenu()">Reservar</a>
+        </nav>
+    </div>
+
+    <!-- Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Ponte en Contacto</h1>
+            <p>Escríbenos y resolveremos todas tus inquietudes de inmediato.</p>
+        </div>
+    </section>
+
+    <!-- Contacto Grid -->
+    <section class="section container">
+        <div class="contact-grid">
+            
+            <!-- Detalles de Contacto -->
+            <div class="contact-info">
+                <h2>Información de Contacto</h2>
+                
+                <ul class="contact-info-list">
+                    <!-- Teléfono -->
+                    <li class="contact-info-item">
+                        <div class="contact-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </div>
+                        <div class="contact-item-text">
+                            <h3>Teléfono</h3>
+                            <a href="tel:+523221481067">+52 322 148 1067</a>
+                        </div>
+                    </li>
+
+                    <!-- Email -->
+                    <li class="contact-info-item">
+                        <div class="contact-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <div class="contact-item-text">
+                            <h3>Email</h3>
+                            <a href="mailto:info@vacacionespuertovallarta.com">info@vacacionespuertovallarta.com</a>
+                        </div>
+                    </li>
+
+                    <!-- Ubicación -->
+                    <li class="contact-info-item">
+                        <div class="contact-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </div>
+                        <div class="contact-item-text">
+                            <h3>Ubicación</h3>
+                            <p>Zona Hotelera Norte, Puerto Vallarta, Jalisco, México</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- WhatsApp directo -->
+                <a href="https://wa.me/523221481067" target="_blank" class="whatsapp-banner">
+                    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.863-9.73.001-2.597-1.002-5.037-2.825-6.862-1.822-1.824-4.248-2.829-6.852-2.83-5.432 0-9.856 4.369-9.86 9.73-.001 1.772.483 3.502 1.399 5.027l-.995 3.638 3.738-.979zm11.287-6.953c-.3-.15-1.772-.875-2.047-.975-.276-.1-.476-.15-.676.15-.2.3-.775.975-.95 1.175-.175.2-.35.225-.65.075-.3-.15-1.265-.467-2.41-1.485-.89-.794-1.49-1.775-1.665-2.075-.175-.3-.019-.462.13-.611.135-.135.3-.35.45-.525.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.525-.075-.15-.676-1.625-.926-2.225-.244-.589-.493-.51-.676-.51-.175-.004-.375-.005-.575-.005-.2 0-.525.075-.8 0-.275-.3-1.05-2.55-1.425-3.475-.366-.897-.738-.775-.95-.775h-.675c-.2 0-.525.075-.8.375-.275.3-1.05 1.025-1.05 2.5s1.075 2.9 1.225 3.1c.15.2 2.11 3.22 5.11 4.52.714.31 1.272.495 1.706.633.718.23 1.372.197 1.89.12.577-.087 1.772-.725 2.022-1.425.25-.7.25-1.3.175-1.425-.075-.125-.275-.2-.575-.35z"/></svg>
+                    <div>
+                        <h4>Chatea por WhatsApp</h4>
+                        <p>Respuesta inmediata y directa</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Formulario de Reserva/Contacto -->
+            <div class="contact-form-container">
+                <h2>¿Tienes dudas? Escríbenos</h2>
+                
+                <form action="#" method="POST" onsubmit="alert('¡Gracias por tu mensaje! Nos pondremos en contacto contigo de inmediato.'); return false;">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="fname">Nombre</label>
+                            <input class="form-input" type="text" id="fname" required placeholder="Tu nombre">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lname">Apellido</label>
+                            <input class="form-input" type="text" id="lname" placeholder="Tu apellido">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="email">Correo Electrónico</label>
+                            <input class="form-input" type="email" id="email" required placeholder="correo@ejemplo.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Teléfono</label>
+                            <input class="form-input" type="tel" id="phone" placeholder="+52 ...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="service">Servicio de Interés</label>
+                        <select class="form-select" id="service">
+                            <option value="hospedaje">Hospedaje Vacacional / Airbnb</option>
+                            <option value="yates">Renta de Yates Privados</option>
+                            <option value="tours">Tours y Actividades</option>
+                            <option value="traslado">Traslado del Aeropuerto</option>
+                            <option value="general">Consulta General</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="message">Mensaje</label>
+                        <textarea class="form-textarea" id="message" required placeholder="Cuéntanos más sobre tus fechas y presupuesto..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Enviar Mensaje</button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Google Maps (Simulado con Iframe estético) -->
+        <div class="map-section">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m13!1m4!1s0x8421456d95392cf9:0x840ec88880bf85fa!2sPuerto+Vallarta,+Jalisco!3m2!1d20.653407!2d-105.225332!4f13.1!3m3!1m2!1s0x8421456d95392cf9%3A0x840ec88880bf85fa!2sPuerto+Vallarta%2C+Jal.!5e0!3m2!1ses!2smx!4v1563212349000!5m2!1ses!2smx" 
+                width="100%" 
+                height="100%" 
+                frameborder="0" 
+                style="border:0;" 
+                allowfullscreen="" 
+                aria-hidden="false" 
+                tabindex="0">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="assets/logo.png" alt="Vacaciones Puerto Vallarta Logo">
+                        <span style="color: var(--color-white);">Vacaciones Puerto Vallarta</span>
+                    </a>
+                    <p>Gestión premium de rentas vacacionales, tours, alquiler de yates y experiencias únicas en Puerto Vallarta y la Bahía de Banderas.</p>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Navegación</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Servicios</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.monyxbnb.com/es/vacacionespuertovallarta" target="_blank">Alojamientos</a></li>
+                        <li><a href="yates.html">Alquiler de Yates</a></li>
+                        <li><a href="tours.html">Tours y Actividades</a></li>
+                        <li><a href="transporte.html">Traslados</a></li>
+                        <li><a href="hoteles.html">Hoteles</a></li>
+                        <li><a href="restaurantes.html">Restaurantes</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Contacto</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <a href="tel:+523221481067">+52 322 148 1067</a>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <a href="mailto:info@vacacionespuertovallarta.com">info@vacacionespuertovallarta.com</a>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Zona Hotelera Norte, Puerto Vallarta, Jalisco, México</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright &copy; 2026 Vacaciones Puerto Vallarta. Todos los derechos reservados. Powered by Monyxbnb.</p>
+                <div class="footer-bottom-links">
+                    <a href="https://policies.google.com/privacy" target="_blank">Privacidad</a>
+                    <a href="https://policies.google.com/terms" target="_blank">Términos de Servicio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById('mobile-menu');
+            if (menu.style.display === 'none') {
+                menu.style.display = 'block';
+            } else {
+                menu.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

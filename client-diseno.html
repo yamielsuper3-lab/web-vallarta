@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vallarta Luxury Experiences - Explora el Paraíso</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Descubre las experiencias más exclusivas de Puerto Vallarta. Yates privados, snorkel en Los Arcos, cenas al atardecer y más. Reserva tu próxima aventura de lujo hoy.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Modern Reset and CSS Variables */
+        :root {
+            --bg-primary: #0b1120;
+            --bg-secondary: #0f172a;
+            --accent-cyan: #06b6d4;
+            --accent-teal: #14b8a6;
+            --accent-gold: #f59e0b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --glass-bg: rgba(30, 41, 59, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Abstract Animated Background Blobs */
+        .bg-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.15;
+            animation: floatBlob 20s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-cyan) 0%, transparent 80%);
+            top: -100px;
+            left: -100px;
+        }
+
+        .blob-2 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-gold) 0%, transparent 80%);
+            bottom: -200px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-teal) 0%, transparent 80%);
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 25s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, -50px) scale(1.1); }
+            100% { transform: translate(-30px, 40px) scale(0.9); }
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(11, 17, 32, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1.25rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.8rem 5%;
+            background: rgba(11, 17, 32, 0.9);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px;
+            fill: url(#logoGrad);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-gold));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .btn-cta {
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-teal) 100%);
+            color: #0b1120;
+            padding: 0.6rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            color: var(--accent-cyan);
+            padding: 0.4rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 5px rgba(6, 182, 212, 0.2); }
+            100% { box-shadow: 0 0 15px rgba(6, 182, 212, 0.4); }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
+        }
+
+        /* Quick Search Bar */
+        .quick-search {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .search-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .search-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .search-group select, 
+        .search-group input {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .search-group select:focus, 
+        .search-group input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.25);
+        }
+
+        .search-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-teal) 100%);
+            color: #0b1120;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: flex-end;
+            padding: 0.75rem;
+        }
+
+        .search-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        /* Experiences Grid */
+        .experiences {
+            padding: 6rem 5%;
+            background-color: var(--bg-secondary);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 span {
+            color: var(--accent-cyan);
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(6, 182, 212, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(6, 182, 212, 0.1);
+        }
+
+        .card-img-holder {
+            position: relative;
+            height: 240px;
+            background: #1e293b;
+            overflow: hidden;
+        }
+
+        /* Simulated custom images via CSS overlays & vector gradients to guarantee crisp styling without external images */
+        .card-img-1 {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.8)),
+                        radial-gradient(ellipse at center, rgba(6, 182, 212, 0.5) 0%, #0f172a 100%);
+        }
+        .card-img-2 {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.8)),
+                        radial-gradient(ellipse at center, rgba(245, 158, 11, 0.5) 0%, #0f172a 100%);
+        }
+        .card-img-3 {
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.8)),
+                        radial-gradient(ellipse at center, rgba(20, 184, 166, 0.5) 0%, #0f172a 100%);
+        }
+
+        .card-img-holder svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            opacity: 0.6;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img-holder svg {
+            transform: translate(-50%, -50%) scale(1.1) rotate(5deg);
+            opacity: 0.9;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(8px);
+            padding: 0.35rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+        }
+
+        .card-body {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .card-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1.25rem;
+            margin-top: auto;
+        }
+
+        .card-price {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-price-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .card-price-val {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .card-btn {
+            background: transparent;
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .card-btn:hover {
+            background: var(--accent-cyan);
+            color: #0b1120;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+        }
+
+        /* Interactive Booking System */
+        .booking-section {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .booking-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 3rem;
+            box-shadow: var(--glass-shadow);
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3.5rem;
+        }
+
+        .booking-info h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .booking-info h2 span {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .booking-info p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(20, 184, 166, 0.1);
+            border: 1px solid rgba(20, 184, 166, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-teal);
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .feature-text p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Booking Form */
+        .booking-form-wrapper {
+            position: relative;
+            min-height: 400px;
+        }
+
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            transition: all 0.5s ease;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .form-group input, 
+        .form-group select {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--glass-border);
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+        }
+
+        .booking-btn {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-teal));
+            color: #0b1120;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(6, 182, 212, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .booking-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.5);
+            filter: brightness(1.15);
+        }
+
+        /* Success & Reservation ticket state */
+        .ticket-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .ticket-wrapper.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+        }
+
+        .ticket {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px dashed rgba(6, 182, 212, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ticket::before, .ticket::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #0b1120;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .ticket::before {
+            left: -17px;
+        }
+
+        .ticket::after {
+            right: -17px;
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .ticket-logo {
+            font-weight: 800;
+            color: var(--accent-cyan);
+            font-size: 1.1rem;
+            letter-spacing: 1.5px;
+        }
+
+        .ticket-id {
+            font-size: 0.8rem;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-gold);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .ticket-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ticket-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .ticket-val {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .ticket-total {
+            grid-column: span 2;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .total-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .ticket-footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 1px dashed var(--text-secondary);
+            color: var(--text-secondary);
+            margin-top: 1rem;
+            padding: 0.6rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .reset-btn:hover {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+
+        /* Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(11, 17, 32, 0.3);
+            border-radius: 50%;
+            border-top-color: #0b1120;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 6rem 5%;
+            background: var(--bg-secondary);
+            position: relative;
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 260px;
+        }
+
+        .testimonial-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 3rem;
+            border-radius: 32px;
+            box-shadow: var(--glass-shadow);
+            text-align: center;
+            transition: all 0.5s ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(50px);
+        }
+
+        .testimonial-card.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0);
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            line-height: 1;
+            color: var(--accent-cyan);
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #0b1120;
+        }
+
+        .client-details h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .client-details p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .slider-dot.active {
+            background: var(--accent-cyan);
+            width: 25px;
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #070c19;
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            text-align: left;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer-links h4 {
+            font-size: 1rem;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-cyan);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+            padding-left: 4px;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .quick-search {
+                grid-template-columns: 1fr 1fr;
+            }
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .booking-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 5%;
+            }
+            .hamburger {
+                display: block;
+            }
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #0b1120;
+                border-bottom: 1px solid var(--glass-border);
+                padding: 2rem 5%;
+                gap: 1.5rem;
+            }
+            nav.active {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2.75rem;
+            }
+            .quick-search {
+                grid-template-columns: 1fr;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .copyright {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic background decorations -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <!-- SVG Gradients -->
+    <svg width="0" height="0" style="position: absolute;">
+        <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#06b6d4" />
+                <stop offset="100%" stop-color="#14b8a6" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <a href="#" class="logo">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/>
+            </svg>
+            VALLARTA
+        </a>
+        <nav id="navMenu">
+            <a href="#experiencias">Experiencias</a>
+            <a href="#reservar">Reservar</a>
+            <a href="#testimonios">Opiniones</a>
+            <button class="btn-cta" onclick="scrollToBooking()">Reserva Ahora</button>
+        </nav>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Aventuras Exclusivas</span>
+            <h1>Crea Memorias Inolvidables en <br><span>Puerto Vallarta</span></h1>
+            <p>Navega en yates de lujo, descubre la fauna marina en arrecifes ocultos y experimenta la belleza natural del Pacífico mexicano con nuestro servicio premium de concierge.</p>
+            
+            <!-- Quick Search Bar -->
+            <div class="quick-search">
+                <div class="search-group">
+                    <label for="searchExp">Experiencia</label>
+                    <select id="searchExp">
+                        <option value="yacht">Yate Privado de Lujo</option>
+                        <option value="snorkel">Snorkel en Los Arcos</option>
+                        <option value="canopy">Aventura Canopy extrema</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <label for="searchDate">Fecha</label>
+                    <input type="date" id="searchDate" min="2026-07-12">
+                </div>
+                <div class="search-group">
+                    <label for="searchGuests">Huéspedes</label>
+                    <select id="searchGuests">
+                        <option value="2">2 Personas</option>
+                        <option value="4">4 Personas</option>
+                        <option value="6">6 Personas</option>
+                        <option value="8">8+ Personas</option>
+                    </select>
+                </div>
+                <button class="search-btn" onclick="triggerQuickSearch()" aria-label="Buscar">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiences Section -->
+    <section class="experiences" id="experiencias">
+        <div class="section-header">
+            <h2>Experiencias <span>Destacadas</span></h2>
+            <p>Seleccionamos cuidadosamente cada itinerario para ofrecerte el equilibrio perfecto entre aventura, relajación y exclusividad.</p>
+        </div>
+
+        <div class="grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-img-holder card-img-1">
+                    <!-- Yacht SVG icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    <span class="card-badge">Más Popular</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Yate Privado de Lujo</h3>
+                    <p class="card-text">Navega por la Bahía de Banderas en un catamarán exclusivo. Incluye open bar premium, chef privado, y paradas en playas accesibles solo por mar.</p>
+                    <div class="card-meta">
+                        <div class="card-price">
+                            <span class="card-price-label">Desde</span>
+                            <span class="card-price-val">$1,200 USD</span>
+                        </div>
+                        <button class="card-btn" onclick="selectExperience('yacht')">Reservar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-img-holder card-img-2">
+                    <!-- Snorkeling / Undersea SVG icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                    <span class="card-badge">Ecológico</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Snorkel en Los Arcos</h3>
+                    <p class="card-text">Explora el parque marino nacional Los Arcos de Mismaloya. Nada junto a coloridos peces tropicales, mantarrayas y explora las cuevas marinas.</p>
+                    <div class="card-meta">
+                        <div class="card-price">
+                            <span class="card-price-label">Desde</span>
+                            <span class="card-price-val">$85 USD</span>
+                        </div>
+                        <button class="card-btn" onclick="selectExperience('snorkel')">Reservar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-img-holder card-img-3">
+                    <!-- Canopy/Adventure SVG icon -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-teal)" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <span class="card-badge">Adrenalina</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Canopy Extremo y Rzr</h3>
+                    <p class="card-text">Vuela sobre las copas de los árboles en las tirolesas más veloces de la Sierra Madre y conduce un vehículo todo terreno por senderos de montaña.</p>
+                    <div class="card-meta">
+                        <div class="card-price">
+                            <span class="card-price-label">Desde</span>
+                            <span class="card-price-val">$150 USD</span>
+                        </div>
+                        <button class="card-btn" onclick="selectExperience('canopy')">Reservar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section" id="reservar">
+        <div class="booking-container">
+            <div class="booking-info">
+                <h2>Asegura Tu <span>Próxima Aventura</span></h2>
+                <p>Nuestros cupos son estrictamente limitados para garantizar la atención personalizada que te mereces. Rellena el formulario y generaremos tu ticket digital al instante.</p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Garantía de Satisfacción del 100%</h4>
+                            <p>Cancelación sin costo hasta 48 horas antes de tu experiencia.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Confirmación Instantánea</h4>
+                            <p>Recibe tu boleto y confirmación de inmediato en pantalla.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <div class="feature-text">
+                            <h4>Atención VIP Personalizada</h4>
+                            <p>Un concierge asignado te contactará para afinar detalles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-form-wrapper">
+                <!-- Interactive Booking Form -->
+                <form class="booking-form" id="bookingForm" onsubmit="handleBooking(event)">
+                    <div class="form-group">
+                        <label for="bkName">Nombre Completo</label>
+                        <input type="text" id="bkName" placeholder="Tu Nombre Completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bkEmail">Email</label>
+                        <input type="email" id="bkEmail" placeholder="correo@ejemplo.com" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bkExp">Experiencia</label>
+                            <select id="bkExp" onchange="updateEstimatedPrice()">
+                                <option value="yacht" data-price="1200">Yate Privado</option>
+                                <option value="snorkel" data-price="85">Snorkel Los Arcos</option>
+                                <option value="canopy" data-price="150">Canopy Extremo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bkGuests">Huéspedes</label>
+                            <select id="bkGuests" onchange="updateEstimatedPrice()">
+                                <option value="1">1 Persona</option>
+                                <option value="2">2 Personas</option>
+                                <option value="4">4 Personas</option>
+                                <option value="6">6 Personas</option>
+                                <option value="8">8+ Personas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bkDate">Fecha</label>
+                            <input type="date" id="bkDate" min="2026-07-12" required>
+                        </div>
+                        <div class="form-group" style="justify-content: flex-end;">
+                            <span style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase;">Total Estimado</span>
+                            <span id="estimatedPrice" style="font-size: 1.5rem; font-weight: 800; color: var(--accent-gold);">$1,200 USD</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="booking-btn" id="submitBtn">
+                        <span class="spinner" id="btnSpinner"></span>
+                        <span id="btnText">Confirmar Reserva</span>
+                    </button>
+                </form>
+
+                <!-- Ticket Confirmation (Shown post-booking) -->
+                <div class="ticket-wrapper" id="ticketWrapper">
+                    <div class="ticket">
+                        <div class="ticket-header">
+                            <span class="ticket-logo">VALLARTA VIP</span>
+                            <span class="ticket-id" id="ticketId">#VAL-98234</span>
+                        </div>
+                        <div class="ticket-body">
+                            <div>
+                                <div class="ticket-label">Cliente</div>
+                                <div class="ticket-val" id="tName">Nombre de Cliente</div>
+                            </div>
+                            <div>
+                                <div class="ticket-label">Fecha</div>
+                                <div class="ticket-val" id="tDate">12/07/2026</div>
+                            </div>
+                            <div>
+                                <div class="ticket-label">Experiencia</div>
+                                <div class="ticket-val" id="tExp">Yate Privado de Lujo</div>
+                            </div>
+                            <div>
+                                <div class="ticket-label">Huéspedes</div>
+                                <div class="ticket-val" id="tGuests">2 Personas</div>
+                            </div>
+                            <div class="ticket-total">
+                                <span class="ticket-label" style="margin-bottom:0;">Monto a pagar:</span>
+                                <span class="total-price" id="tPrice">$1,200 USD</span>
+                            </div>
+                        </div>
+                        <div class="ticket-footer">
+                            <p>¡Gracias por tu reserva! Te contactaremos vía email.</p>
+                            <button class="reset-btn" onclick="resetForm()">Crear Nueva Reserva</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonios">
+        <div class="section-header">
+            <h2>Nuestros Huéspedes <span>Opinan</span></h2>
+            <p>La opinión de quienes han vivido la experiencia de lujo con nosotros.</p>
+        </div>
+
+        <div class="testimonial-slider">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card active">
+                <div class="quote-icon">“</div>
+                <p class="testimonial-text">El servicio a bordo del yate fue impecable. La comida deliciosa, el atardecer inolvidable y la atención del capitán inmejorable. ¡Volveremos sin duda!</p>
+                <div class="client-info">
+                    <div class="client-avatar">AH</div>
+                    <div class="client-details">
+                        <h4>Alejandro H.</h4>
+                        <p>Ciudad de México</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card">
+                <div class="quote-icon">“</div>
+                <p class="testimonial-text">Hicimos el tour de snorkel en Los Arcos. Vimos muchísimos peces y cuevas increíbles. El guía ecológico fue super profesional e informativo. 10/10.</p>
+                <div class="client-info">
+                    <div class="client-avatar">SM</div>
+                    <div class="client-details">
+                        <h4>Sarah M.</h4>
+                        <p>California, EE.UU.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="testimonial-card">
+                <div class="quote-icon">“</div>
+                <p class="testimonial-text">La tirolesa canopy extrema superó mis expectativas de adrenalina. Súper seguro y el personal te hace sentir en confianza a cada segundo. ¡Increíble!</p>
+                <div class="client-info">
+                    <div class="client-avatar">DF</div>
+                    <div class="client-details">
+                        <h4>Diego F.</h4>
+                        <p>Monterrey</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-controls">
+            <button class="slider-dot active" onclick="currentSlide(0)"></button>
+            <button class="slider-dot" onclick="currentSlide(1)"></button>
+            <button class="slider-dot" onclick="currentSlide(2)"></button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>VALLARTA EXPERIENCES</h3>
+                <p>Creamos viajes extraordinarios y momentos invaluables en la hermosa Costa Pacífica de México. Servicio exclusivo de Concierge.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Menú</h4>
+                <ul>
+                    <li><a href="#experiencias">Experiencias</a></li>
+                    <li><a href="#reservar">Reservar</a></li>
+                    <li><a href="#testimonios">Opiniones</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contacto</h4>
+                <ul>
+                    <li>Puerto Vallarta, Jalisco, MX</li>
+                    <li>info@web-vallarta.com</li>
+                    <li>+52 322 123 4567</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Vallarta Luxury Experiences. Todos los derechos reservados.</p>
+            <p>Diseño exclusivo para Web Vallarta</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Client JavaScript -->
+    <script>
+        // Set default date to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const yyyy = tomorrow.getFullYear();
+        const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+        const dd = String(tomorrow.getDate()).padStart(2, '0');
+        const formattedDate = `${yyyy}-${mm}-${dd}`;
+        document.getElementById('searchDate').value = formattedDate;
+        document.getElementById('bkDate').value = formattedDate;
+        document.getElementById('searchDate').min = formattedDate;
+        document.getElementById('bkDate').min = formattedDate;
+
+        // Sticky Navbar logic
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navMenu = document.getElementById('navMenu');
+        hamburgerBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking links on mobile
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Scroll helper
+        function scrollToBooking() {
+            document.getElementById('reservar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Live estimated price calculator
+        function updateEstimatedPrice() {
+            const expSelect = document.getElementById('bkExp');
+            const guestSelect = document.getElementById('bkGuests');
+            
+            const selectedOpt = expSelect.options[expSelect.selectedIndex];
+            const basePrice = parseFloat(selectedOpt.getAttribute('data-price'));
+            const guests = parseInt(guestSelect.value);
+
+            let totalPrice = basePrice;
+            // Snorkeling & Canopy is per-person, Yacht is flat up to 6 people + 100 per extra guest
+            if (expSelect.value === 'yacht') {
+                if (guests > 6) {
+                    totalPrice += (guests - 6) * 100;
+                }
+            } else {
+                totalPrice = basePrice * guests;
+            }
+
+            document.getElementById('estimatedPrice').innerText = `$${totalPrice.toLocaleString('en-US')} USD`;
+            return totalPrice;
+        }
+
+        // Handle card selection to pre-populate and scroll to booking form
+        function selectExperience(value) {
+            document.getElementById('bkExp').value = value;
+            updateEstimatedPrice();
+            scrollToBooking();
+        }
+
+        // Trigger search logic
+        function triggerQuickSearch() {
+            const exp = document.getElementById('searchExp').value;
+            const guests = document.getElementById('searchGuests').value;
+            const date = document.getElementById('searchDate').value;
+            
+            document.getElementById('bkExp').value = exp;
+            document.getElementById('bkGuests').value = guests;
+            document.getElementById('bkDate').value = date;
+            
+            updateEstimatedPrice();
+            scrollToBooking();
+        }
+
+        // Handle form booking simulation
+        function handleBooking(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const btnSpinner = document.getElementById('btnSpinner');
+            const btnText = document.getElementById('btnText');
+            
+            // Show loading spinner
+            btnSpinner.style.display = 'inline-block';
+            btnText.innerText = 'Procesando...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                // Populate ticket details
+                const name = document.getElementById('bkName').value;
+                const email = document.getElementById('bkEmail').value;
+                const expSelect = document.getElementById('bkExp');
+                const expName = expSelect.options[expSelect.selectedIndex].text;
+                const guests = document.getElementById('bkGuests').value;
+                const date = document.getElementById('bkDate').value;
+                
+                const finalPrice = updateEstimatedPrice();
+                const randomId = Math.floor(10000 + Math.random() * 90000);
+
+                document.getElementById('tName').innerText = name;
+                document.getElementById('tDate').innerText = date;
+                document.getElementById('tExp').innerText = expName;
+                document.getElementById('tGuests').innerText = guests + (guests == 1 ? ' Persona' : ' Personas');
+                document.getElementById('tPrice').innerText = `$${finalPrice.toLocaleString('en-US')} USD`;
+                document.getElementById('ticketId').innerText = `#VAL-${randomId}`;
+
+                // Animate transition to ticket view
+                document.getElementById('bookingForm').style.opacity = '0';
+                document.getElementById('bookingForm').style.pointerEvents = 'none';
+                
+                setTimeout(() => {
+                    document.getElementById('bookingForm').style.display = 'none';
+                    document.getElementById('ticketWrapper').classList.add('active');
+                }, 500);
+
+                // Reset button state
+                btnSpinner.style.display = 'none';
+                btnText.innerText = 'Confirmar Reserva';
+                submitBtn.disabled = false;
+            }, 1200);
+        }
+
+        function resetForm() {
+            document.getElementById('bookingForm').reset();
+            document.getElementById('bookingForm').style.display = 'flex';
+            
+            setTimeout(() => {
+                document.getElementById('bookingForm').style.opacity = '1';
+                document.getElementById('bookingForm').style.pointerEvents = 'auto';
+                document.getElementById('ticketWrapper').classList.remove('active');
+                updateEstimatedPrice();
+            }, 50);
+        }
+
+        // Testimonial slider logic
+        let currentIdx = 0;
+        const slides = document.querySelectorAll('.testimonial-card');
+        const dots = document.querySelectorAll('.slider-dot');
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentIdx = index;
+        }
+
+        function currentSlide(index) {
+            showSlide(index);
+        }
+
+        // Auto transition testimonials
+        setInterval(() => {
+            let next = (currentIdx + 1) % slides.length;
+            showSlide(next);
+        }, 6000);
+
+        // Initialize estimated price
+        updateEstimatedPrice();
+    </script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - Vacaciones Puerto Vallarta</title>
+    <meta name="description" content="Conoce la trayectoria de Vacaciones Puerto Vallarta. Somos gestores de experiencias vacacionales premium y rentas de hospedajes bajo el sello Monyxbnb.">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Integrado -->
+    <style>
+        :root {
+            --color-primary: #0e7490;
+            --color-primary-hover: #155e75;
+            --color-accent: #22d3ee;
+            --color-dark: #0f172a;
+            --color-light: #f8fafc;
+            --color-white: #ffffff;
+            --color-bg-light: #f0fdfa;
+            --color-border: #e2e8f0;
+            --font-family: 'Outfit', sans-serif;
+            --header-height: 80px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 10px 15px -3px rgba(14, 116, 144, 0.1), 0 4px 6px -2px rgba(14, 116, 144, 0.05);
+            --shadow-hover: 0 20px 25px -5px rgba(14, 116, 144, 0.2), 0 10px 10px -5px rgba(14, 116, 144, 0.1);
+            --border-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-white);
+            color: var(--color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: var(--header-height);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 48px;
+            width: auto;
+        }
+
+        .logo span {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--color-primary);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 24px;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 100px;
+            transition: var(--transition);
+        }
+
+        .nav-cta:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-dark);
+            cursor: pointer;
+        }
+
+        /* Banner Interno */
+        .page-banner {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+            color: var(--color-white);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-banner h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .page-banner p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Contenido Nosotros */
+        .about-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .about-row-img {
+            flex-basis: 45%;
+            height: 450px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--color-border);
+        }
+
+        .about-row-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-row-content {
+            flex-basis: 55%;
+        }
+
+        .about-row-content h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--color-dark);
+            margin-bottom: 24px;
+        }
+
+        .about-row-content p {
+            color: #64748b;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* Valores */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .value-card {
+            background-color: var(--color-bg-light);
+            padding: 32px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(14, 116, 144, 0.1);
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            background-color: var(--color-white);
+            border-color: var(--color-primary);
+            box-shadow: var(--shadow);
+        }
+
+        .value-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+        }
+
+        .value-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--color-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 80px 0 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 100px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand p {
+            margin-top: 20px;
+            font-size: 0.95rem;
+            max-width: 320px;
+        }
+
+        .footer-title {
+            color: var(--color-white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent);
+            padding-left: 4px;
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .footer-contact svg {
+            width: 20px;
+            height: 20px;
+            color: var(--color-accent);
+            flex-shrink: 0;
+        }
+
+        .footer-contact a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.875rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 991px) {
+            .about-row {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .about-row-img {
+                width: 100%;
+                height: 350px;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            .menu-btn {
+                display: block;
+            }
+            .page-banner h1 {
+                font-size: 2.25rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Vacaciones Puerto Vallarta Logo">
+                <span>Vacaciones Puerto Vallarta</span>
+            </a>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="servicios.html" class="nav-link">Servicios</a>
+                <a href="nosotros.html" class="nav-link active">Nosotros</a>
+                <a href="contacto.html" class="nav-link">Contacto</a>
+                <a href="contacto.html" class="nav-cta">Reservar</a>
+            </nav>
+
+            <button class="menu-btn" aria-label="Abrir Menú" onclick="toggleMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Placeholder -->
+    <div id="mobile-menu" style="display: none; position: fixed; top: var(--header-height); left: 0; width: 100%; background: white; border-bottom: 1.5px solid var(--color-border); z-index: 999; padding: 24px; box-shadow: var(--shadow);">
+        <nav style="display: flex; flex-direction: column; gap: 20px; text-align: center;">
+            <a href="index.html" style="text-decoration: none; color: var(--color-dark); font-weight: 500;" onclick="toggleMenu()">Inicio</a>
+            <a href="servicios.html" style="text-decoration: none; color: var(--color-dark); font-weight: 500;" onclick="toggleMenu()">Servicios</a>
+            <a href="nosotros.html" style="text-decoration: none; color: var(--color-primary); font-weight: 600;" onclick="toggleMenu()">Nosotros</a>
+            <a href="contacto.html" style="text-decoration: none; color: var(--color-dark); font-weight: 500;" onclick="toggleMenu()">Contacto</a>
+            <a href="contacto.html" class="nav-cta" style="width: fit-content; margin: 0 auto;" onclick="toggleMenu()">Reservar</a>
+        </nav>
+    </div>
+
+    <!-- Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Quiénes Somos</h1>
+            <p>Tu aliado local en Puerto Vallarta para diseñar el viaje perfecto.</p>
+        </div>
+    </section>
+
+    <!-- Nosotros Contenido -->
+    <section class="section container">
+        <div class="about-row">
+            <div class="about-row-img">
+                <img src="assets/villa_pool.png" alt="Bahía de Banderas, Puerto Vallarta">
+            </div>
+            <div class="about-row-content">
+                <h2>Líderes en Gestión Vacacional</h2>
+                <p><strong>Vacaciones Puerto Vallarta by Monyxbnb</strong> nace con el firme propósito de conectar a viajeros de todo el mundo con lo mejor que nuestro destino tiene para ofrecer. Nos especializamos en la administración y promoción de hospedajes vacacionales de primer nivel, garantizando estancias inigualables y un soporte personalizado 24/7.</p>
+                <p>Nuestra visión es simple: hacer que te sientas como en casa mientras disfrutas del paraíso tropical. Por ello, combinamos tecnología avanzada en reservas con un trato cálido y humano típicamente mexicano.</p>
+                <p>A través de nuestra alianza y respaldo técnico de Monyxbnb, facilitamos la renta directa, permitiendo a nuestros huéspedes ahorrar hasta un 20% en comisiones de plataformas externas tradicionales.</p>
+            </div>
+        </div>
+
+        <div class="text-center" style="margin-top: 80px;">
+            <h2 class="section-title" style="margin-bottom: 10px;">Nuestros Valores</h2>
+            <p class="section-subtitle" style="margin-bottom: 0;">Lo que nos define en cada servicio y experiencia que entregamos.</p>
+            
+            <div class="values-grid">
+                <!-- Valor 1 -->
+                <div class="value-card">
+                    <h3>Hospitalidad Excepcional</h3>
+                    <p>Cuidamos cada detalle de tu llegada y estancia. Nuestro equipo está siempre listo para resolver tus dudas y recomendarte lo mejor de Vallarta.</p>
+                </div>
+                <!-- Valor 2 -->
+                <div class="value-card">
+                    <h3>Transparencia y Confianza</h3>
+                    <p>Precios claros, descripciones 100% reales de las propiedades y comunicación directa, sin cargos ocultos o sorpresas de última hora.</p>
+                </div>
+                <!-- Valor 3 -->
+                <div class="value-card">
+                    <h3>Calidad Certificada</h3>
+                    <p>Mantenemos rigurosos estándares de limpieza y mantenimiento en todas nuestras villas, yates y vehículos de transporte.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="assets/logo.png" alt="Vacaciones Puerto Vallarta Logo">
+                        <span style="color: var(--color-white);">Vacaciones Puerto Vallarta</span>
+                    </a>
+                    <p>Gestión premium de rentas vacacionales, tours, alquiler de yates y experiencias únicas en Puerto Vallarta y la Bahía de Banderas.</p>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Navegación</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="servicios.html">Servicios</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Servicios</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.monyxbnb.com/es/vacacionespuertovallarta" target="_blank">Alojamientos</a></li>
+                        <li><a href="yates.html">Alquiler de Yates</a></li>
+                        <li><a href="tours.html">Tours y Actividades</a></li>
+                        <li><a href="transporte.html">Traslados</a></li>
+                        <li><a href="hoteles.html">Hoteles</a></li>
+                        <li><a href="restaurantes.html">Restaurantes</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">Contacto</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <a href="tel:+523221481067">+52 322 148 1067</a>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <a href="mailto:info@vacacionespuertovallarta.com">info@vacacionespuertovallarta.com</a>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Zona Hotelera Norte, Puerto Vallarta, Jalisco, México</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright &copy; 2026 Vacaciones Puerto Vallarta. Todos los derechos reservados. Powered by Monyxbnb.</p>
+                <div class="footer-bottom-links">
+                    <a href="https://policies.google.com/privacy" target="_blank">Privacidad</a>
+                    <a href="https://policies.google.com/terms" target="_blank">Términos de Servicio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById('mobile-menu');
+            if (menu.style.display === 'none') {
+                menu.style.display = 'block';
+            } else {
+                menu.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
